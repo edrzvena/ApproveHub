@@ -1,2 +1,10 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ApproveHub.Core/ApproveHub.Core.csproj" />
+    <Project Path="src/ApproveHub.Infrastructure/ApproveHub.Infrastructure.csproj" />
+    <Project Path="src/ApproveHub.Web/ApproveHub.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ApproveHub.Tests/ApproveHub.Tests.csproj" />
+  </Folder>
 </Solution>
