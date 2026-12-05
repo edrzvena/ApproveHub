@@ -1,3 +1,4 @@
+using ApproveHub.Core.Interfaces.Services;
 using ApproveHub.Infrastructure.Data;
 using ApproveHub.Infrastructure.Data.Seed;
 using ApproveHub.Infrastructure.Identity;
@@ -33,6 +34,7 @@ public static class DependencyInjection
 
         services.Configure<SeedOptions>(configuration.GetSection(SeedOptions.SectionName));
         services.AddScoped<IdentitySeeder>();
+        services.AddScoped<IAuthService, AuthService>();
 
         return services;
     }
