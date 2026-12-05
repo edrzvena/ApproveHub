@@ -1,7 +1,10 @@
+using ApproveHub.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
@@ -16,7 +19,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
-app.UseAuthorization();
+app.UseAuthentication(); //who are you? (login)
+app.UseAuthorization(); //what can you do? (permissions)
 
 app.MapStaticAssets();
 
