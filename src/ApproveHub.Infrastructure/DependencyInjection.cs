@@ -1,8 +1,11 @@
+using ApproveHub.Core.Interfaces.Repositories;
 using ApproveHub.Core.Interfaces.Services;
+using ApproveHub.Core.Services;
 using ApproveHub.Infrastructure.Data;
 using ApproveHub.Infrastructure.Data.Seed;
 using ApproveHub.Infrastructure.Identity;
 using ApproveHub.Infrastructure.Options;
+using ApproveHub.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -35,6 +38,13 @@ public static class DependencyInjection
         services.Configure<SeedOptions>(configuration.GetSection(SeedOptions.SectionName));
         services.AddScoped<IdentitySeeder>();
         services.AddScoped<IAuthService, AuthService>();
+
+        // Unit of Work + repository (Infrastructure)
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+
+        // Service milik Core (dirakit di sini, karena Core tidak punya paket DI)
+        services.AddScoped<IDepartmentService, DepartmentService>();
 
         return services;
     }
